@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Be My Valentine 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff0000, #ffcc00);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    transition: background 1s ease;
+}
+
+/* Loading screen */
+#loadingScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #00ffcc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+    font-size: 1.3rem;
+    z-index: 999;
+}
+
+/* Hidden initially */
+#mainContent {
+    display: none;
+}
+
+h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    margin-top: 50px;
+    text-shadow: 3px 3px 0 black;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #00ffcc;
+    color: black;
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+#noBtn {
+    background: black;
+    color: red;
+    position: absolute;
+}
+
+#counter {
+    margin-top: 10px;
+}
+
+/* Drift car */
+.car {
+    position: absolute;
+    bottom: 20px;
+    left: -300px;
+    font-size: 3rem;
+    animation: drift 6s linear infinite;
+}
+
+@keyframes drift {
+    0% { left: -300px; transform: rotate(0deg); }
+    50% { transform: rotate(-15deg); }
+    100% { left: 110%; transform: rotate(0deg); }
+}
+
+/* Tire smoke */
+.smoke {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    font-size: 2rem;
+    opacity: 0.7;
+    animation: smokeMove 3s linear infinite;
+}
+
+@keyframes smokeMove {
+    0% { left: 0; opacity: 0.7; }
+    100% { left: 100%; opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    font-size: 2rem;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* Jollibee rain */
+.bucket {
+    position: absolute;
+    top: -50px;
+    font-size: 2rem;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    0% { top: -50px; }
+    100% { top: 100vh; }
+}
+
+/* Popup */
+#popup {
+    display: none;
+    position: fixed;
+    background: black;
+    color: #00ffcc;
+    padding: 20px;
+    border: 2px solid #00ffcc;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+Initializing JDM Valentine.exe...<br>
+Loading Jollibee assets...<br>
+Checking Christian’s loyalty status... 👀
+</div>
+
+<div id="mainContent">
+<h1>Christian 🐝💛</h1>
+<p>Will you be my Valentine?<br>
+We can eat Jollibee and build a JDM together 😤🚗</p>
+
+<button id="yesBtn">YES (VTEC ACTIVATED 💘)</button>
+<button id="noBtn">No 😒</button>
+
+<div id="counter">Bro tried to press no: 0 times 💀</div>
+<div class="car">🚗💨</div>
+<div class="smoke">💨💨💨</div>
+</div>
+
+<div id="popup">Christian.exe has accepted 💘</div>
+
+<!-- 🎵 Willie Revillame Song -->
+<audio id="loveSong">
+<source src="ikaw-na-nga.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const loadingScreen = document.getElementById("loadingScreen");
+const mainContent = document.getElementById("mainContent");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const counter = document.getElementById("counter");
+const popup = document.getElementById("popup");
+const song = document.getElementById("loveSong");
+
+let noCount = 0;
+
+/* Fake loading */
+setTimeout(() => {
+    loadingScreen.style.display = "none";
+    mainContent.style.display = "block";
+}, 3000);
+
+/* No button runs away */
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noCount++;
+    counter.innerHTML = `Bro tried to press no: ${noCount} times 💀`;
+});
+
+/* YES BUTTON CHAOS */
+yesBtn.addEventListener("click", () => {
+
+    // Play Willie Revillame
+    song.play();
+
+    // Neon Tokyo background
+    document.body.style.background = "linear-gradient(135deg, #000428, #004e92)";
+
+    // Show popup
+    popup.style.display = "block";
+
+    // Fireworks
+    setInterval(() => {
+        const firework = document.createElement("div");
+        firework.classList.add("firework");
+        firework.innerHTML = "🎆";
+        firework.style.left = Math.random() * window.innerWidth + "px";
+        firework.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1000);
+    }, 500);
+
+    // Jollibee bucket rain
+    setInterval(() => {
+        const bucket = document.createElement("div");
+        bucket.classList.add("bucket");
+        bucket.innerHTML = "🍗";
+        bucket.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(bucket);
+        setTimeout(() => bucket.remove(), 4000);
+    }, 300);
+});
+</script>
+
+</body>
+</html>
